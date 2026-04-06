@@ -5,73 +5,72 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Task Manager</title>
-    <!-- <link rel="stylesheet" href="styles.css" /> -->
-    <style>
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            padding: 30px;
-            background-color: #f4f4f4;
-        }
-
-        h1 {
-            color: #333;
-            margin-bottom: 20x;
-        }
-
-        input {
-            padding: 10px;
-            width: 250px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-        }
-
-        button {
-            padding: 10px 15px;
-            margin-left: 10px;
-            background-color: #007bff;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background-color: #0056b3;
-        }
-
-        ul {
-            list-style: none;
-            padding: 0;
-            margin-top: 20px;
-        }
-
-        li {
-            background-color: white;
-            padding: 12px;
-            margin-bottom: 10px;
-            border-radius: 6px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
-    <h1>Task Manager</h1>
+    <div class="container">
+        <h1> Task Manager</h1>
 
-    <input type="text" id="taskInput" placeholder="Escribe una nueva tarea" />
-    <button id="addTaskBtn">Agregar tarea</button>
+        <div class="task-input-group">
+            <input type="text" id="taskInput" placeholder="Escribe una nueva tarea..." />
+            <button id="addTaskBtn">Agregar tarea</button>
+        </div>
 
-    <ul id="taskList">
-        <li>Estudiar JavaScript</li>
-    </ul>
+        <ul id="taskList"></ul>
+    </div>
 
     <script>
+        // Seleccionar elementos del DOM
         const input = document.querySelector("#taskInput");
         const button = document.querySelector("#addTaskBtn");
         const list = document.querySelector("#taskList");
-        button.addEventListener("click",()=>{
+
+        // Función para agregar una nueva tarea
+        function addTask() {
+            const taskText = input.value.trim();
             
-        })
+            if (taskText === "") {
+                alert("Por favor, escribe una tarea válida");
+                return;
+            }
+            
+            const newTask = document.createElement("li");
+            
+            const taskSpan = document.createElement("span");
+            taskSpan.className = "task-text";
+            taskSpan.textContent = taskText;
+            
+            newTask.appendChild(taskSpan);
+            
+            // Agregar evento de clic para eliminar la tarea
+            newTask.addEventListener("click", function(e) {
+                e.stopPropagation();
+                newTask.style.animation = "fadeIn 0.2s ease reverse";
+                setTimeout(() => {
+                    newTask.remove();
+                }, 150);
+            });
+            
+            // Agregar la nueva tarea a la lista
+            list.appendChild(newTask);
+            
+            // Limpiar el input
+            input.value = "";
+            
+            // Enfocar el input para escribir otra tarea
+            input.focus();
+        }
+        
+        button.addEventListener("click", addTask);
+        
+        // Evento Enter en el input
+        input.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                addTask();
+            }
+        });
+        
     </script>
 </body>
 
